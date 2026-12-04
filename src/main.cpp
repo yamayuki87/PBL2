@@ -10,6 +10,8 @@ Adafruit_PWMServoDriver pca(0x40);
 #define SERVO_MIN 150
 #define SERVO_MAX 550
 
+//3と5の角度
+
 // ==========================
 // 角度設定（自由に変更可能）
 // ==========================
@@ -28,10 +30,10 @@ int DOWN_ANGLE = 25;
 
 // 脚を上げる角度
 int UP_ANGLE = 120;
-int UP_ANGLE2 = 80;
+int UP_ANGLE2 = 70;
 
 // 動作時間
-int MOVE_TIME = 1500;
+int MOVE_TIME = 250;
 
 // ==========================
 // サーボ個別制御
@@ -97,7 +99,7 @@ void rotateA() {
     delay(15);
   }
   //motor(4, FRONT_HOME + ROTATE_ANGLE);
-  for (int angle=FRONT_HOME2; angle <=UP_ANGLE; angle+=n) {
+  for (int angle=FRONT_HOME2; angle <=UP_ANGLE2; angle+=n) {
     motor(5, angle);
     delay(15);
   }
@@ -147,7 +149,7 @@ void liftB() {
     delay(15);
   }
   //motor(7, UP_ANGLE);
-  for (int angle=FRONT_HOME2; angle <=90; angle+=10) {
+  for (int angle=FRONT_HOME2; angle <=UP_ANGLE2; angle+=10) {
     motor(3, angle);
     delay(15);
   }
@@ -166,7 +168,7 @@ void rotateB() {
     delay(15);
   }
   //motor(2, FRONT_HOME - ROTATE_ANGLE);
-  for (int angle=25; angle <= UP_ANGLE; angle+=10) {
+  for (int angle=25; angle <= UP_ANGLE2; angle+=10) {
     motor(3, angle);
     delay(15);
   }
@@ -226,6 +228,7 @@ void setup() {
 // ==========================
 
 void loop() {
+  //delay(1000000000000000);
 
   // ① Aグループを45度回転
   rotateA();
@@ -240,11 +243,11 @@ void loop() {
   delay(500);
   resetA();
   delay(500);
-  lowerB();
-  delay(500);
-  liftB();
-  delay(MOVE_TIME);
-  liftB();
+  // lowerB();
+  // delay(500);
+  // liftB();
+  // delay(MOVE_TIME);
+  // liftB();
 
   // ④ Bグループを45度回転
   rotateB();
@@ -259,9 +262,9 @@ void loop() {
   delay(500);
   resetB();
   delay(500);
-  lowerA();
-  delay(500);
-  liftA();
+  // lowerA();
+  // delay(500);
+  // liftA();
   delay(MOVE_TIME);
 
   // 最初に戻り、Aグループを回転させる
