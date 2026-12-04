@@ -30,10 +30,10 @@ int DOWN_ANGLE = 25;
 
 // 脚を上げる角度
 int UP_ANGLE = 120;
-int UP_ANGLE2 = 70;
+int UP_ANGLE2 = 60;
 
 // 動作時間
-int MOVE_TIME = 250;
+int MOVE_TIME = 1000;
 
 // ==========================
 // サーボ個別制御
